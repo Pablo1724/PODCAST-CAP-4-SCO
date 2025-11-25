@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podcast: La Radio en la Fibra (SCM)</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 20px;
+    background-color: #fffbf0; /* Fondo crema suave */
+    color: #333;
+  }
+  .container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  h1 {
+    color: #d35400; /* Naranja rojizo */
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #e67e22;
+    margin-bottom: 30px;
+    font-weight: 300;
+    font-size: 1.2rem;
+  }
+  .player-controls {
+    text-align: center;
+    margin-bottom: 30px;
+    background: #fae5d3;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  button {
+    background-color: #e74c3c; 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 6px rgba(231, 76, 60, 0.3);
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(231, 76, 60, 0.4);
+    background-color: #c0392b;
+  }
+  button:disabled {
+    background-color: #bdc3c7;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .script {
+    background-color: #ffffff;
+    padding: 0 15px;
+  }
+  .speaker {
+    font-weight: 700;
+    color: #8e44ad; /* Morado para contraste */
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .dialogue {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    border-left: 3px solid #f5cba7;
+    padding-left: 15px;
+  }
+  /* Imágenes temáticas */
+  .podcast-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  #status {
+    margin-top: 15px;
+    font-style: italic;
+    color: #555;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Podcast: Conexiones del Mañana</h1>
+  <div class="subtitle">Episodio 4: La Radio en la Fibra (SCM)</div>
+  
+  <div class="player-controls">
+    <button id="playButton" onclick="playPodcast()">
+      <span style="margin-right: 5px;">▶️</span> Escuchar Episodio
+    </button>
+    <div id="status">Haz clic para generar el audio</div>
+  </div>
+
+  <div class="script">
+    <!-- Imagen Concepto SCM -->
+    <img src="https://placehold.co/800x300/e67e22/ffffff?text=Espectro+de+Frecuencias+Analógicas+(SCM)" alt="Espectro de frecuencias SCM" class="podcast-img">
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> ¡Hola a todos! Hoy vamos a romper un mito. Siempre decimos que la fibra es digital, "unos y ceros", ¿verdad? Pero... ¿qué pasaría si quisiéramos enviar señales de radio o TV "tal cual", sin convertirlas a bits?
+    </div>
+    
+    <div class="dialogue">
+      <span class="speaker">Ing. Elena (Experta):</span> ¡Hola Alex! Esa es una excelente introducción. De hecho, ¡lo hacemos todo el tiempo! Se llama SCM, o Multiplexación por Subportadoras. Es básicamente meter la radio dentro de la fibra.
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> Espera, ¿cómo metes una onda de radio en un cable de luz?
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Ing. Elena (Experta):</span> Imagina que el láser es una linterna que puedes encender y apagar muy rápido. En lugar de solo encenderla (1) o apagarla (0), lo que hacemos es variar su intensidad suavemente, siguiendo el ritmo de la música o la señal de TV. Es una transmisión analógica.
+    </div>
+
+    <!-- Imagen HFC -->
+    <img src="https://placehold.co/800x300/2c3e50/ffffff?text=Red+HFC:+Fibra+hasta+el+Nodo" alt="Diagrama Red HFC" class="podcast-img">
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> ¡Ah! O sea que la luz "baila" al ritmo de la señal. ¿Y dónde usamos esto?
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Ing. Elena (Experta):</span> El ejemplo clásico es la TV por Cable moderna, las redes HFC. La señal de TV viaja por fibra desde la central hasta tu barrio usando SCM. En el poste de tu esquina, un aparato la convierte de nuevo a señal eléctrica y entra a tu casa por el cable coaxial de toda la vida.
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> Entendido. ¿Y tiene algún problema esta técnica?
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Ing. Elena (Experta):</span> El gran enemigo es el ruido. Al ser analógica, si la señal se distorsiona un poquito, ves "lluvia" en la tele. Necesitamos láseres muy lineales y de alta calidad para que funcione bien.
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Alex (Host):</span> ¡Fascinante! Así que la fibra no solo sabe matemáticas digitales, también sabe cantar. ¡Gracias Elena!
+    </div>
+  </div>
+</div>
+
+<script>
+  async function playPodcast() {
+    const btn = document.getElementById('playButton');
+    const status = document.getElementById('status');
+    
+    btn.disabled = true;
+    status.textContent = "🎙️ Generando voces con IA... espera un momento...";
+
+    try {
+      const audioData = await generateSpeech();
+      
+      if (audioData) {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const audioBuffer = await audioCtx.decodeAudioData(audioData);
+        const source = audioCtx.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(audioCtx.destination);
+        source.start();
+        
+        status.textContent = "🔊 Reproduciendo ahora...";
+        source.onended = () => {
+            btn.disabled = false;
+            status.textContent = "✅ Reproducción finalizada. ¿Escuchar de nuevo?";
+        };
+      } else {
+        throw new Error("No se recibieron datos de audio.");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      status.textContent = "⚠️ Error al generar audio. Revisa la consola o intenta de nuevo.";
+      btn.disabled = false;
+    }
+  }
+
+  async function generateSpeech() {
+    const apiKey = ""; // Se inyecta automáticamente
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+    const payload = {
+      contents: [{
+        parts: [{
+          text: `
+Puck: ¡Hola a todos! Hoy vamos a romper un mito. Siempre decimos que la fibra es digital, "unos y ceros", ¿verdad? Pero... ¿qué pasaría si quisiéramos enviar señales de radio o TV "tal cual", sin convertirlas a bits?
+Kore: ¡Hola Alex! Esa es una excelente introducción. De hecho, ¡lo hacemos todo el tiempo! Se llama S C M, o Multiplexación por Subportadoras. Es básicamente meter la radio dentro de la fibra.
+Puck: Espera, ¿cómo metes una onda de radio en un cable de luz?
+Kore: Imagina que el láser es una linterna que puedes encender y apagar muy rápido. En lugar de solo encenderla o apagarla, lo que hacemos es variar su intensidad suavemente, siguiendo el ritmo de la música o la señal de TV. Es una transmisión analógica.
+Puck: ¡Ah! O sea que la luz "baila" al ritmo de la señal. ¿Y dónde usamos esto?
+Kore: El ejemplo clásico es la TV por Cable moderna, las redes H F C. La señal de TV viaja por fibra desde la central hasta tu barrio usando S C M. En el poste de tu esquina, un aparato la convierte de nuevo a señal eléctrica y entra a tu casa por el cable coaxial de toda la vida.
+Puck: Entendido. ¿Y tiene algún problema esta técnica?
+Kore: El gran enemigo es el ruido. Al ser analógica, si la señal se distorsiona un poquito, ves "lluvia" en la tele. Necesitamos láseres muy lineales y de alta calidad para que funcione bien.
+Puck: ¡Fascinante! Así que la fibra no solo sabe matemáticas digitales, también sabe cantar. ¡Gracias Elena!
+`
+        }]
+      }],
+      generationConfig: {
+        responseModalities: ["AUDIO"],
+        speechConfig: {
+          voiceConfig: {
+            multiSpeakerVoiceConfig: {
+              speakerVoiceConfigs: [
+                { speaker: "Puck", voiceConfig: { prebuiltVoiceConfig: { voiceName: "Puck" } } }, // Alex (Host)
+                { speaker: "Kore", voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }  // Elena (Experta)
+              ]
+            }
+          }
+        }
+      }
+    };
+
+    // Retry logic
+    for (let i = 0; i < 5; i++) {
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+        const data = await response.json();
+        const base64Audio = data.candidates[0].content.parts[0].inlineData.data;
+        
+        // Convert base64 to PCM
+        const binaryString = window.atob(base64Audio);
+        const len = binaryString.length;
+        const bytes = new Uint8Array(len);
+        for (let j = 0; j < len; j++) {
+          bytes[j] = binaryString.charCodeAt(j);
+        }
+        
+        return pcmToWav(bytes, 24000); 
+
+      } catch (e) {
+        console.error("TTS Error:", e);
+        if (i === 4) throw e;
+        await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000));
+      }
+    }
+  }
+
+  // PCM to WAV Converter
+  function pcmToWav(pcmData, sampleRate) {
+    const numChannels = 1;
+    const bitsPerSample = 16;
+    const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
+    const blockAlign = (numChannels * bitsPerSample) / 8;
+    const wavHeader = new ArrayBuffer(44);
+    const view = new DataView(wavHeader);
+
+    writeString(view, 0, 'RIFF');
+    view.setUint32(4, 36 + pcmData.length, true);
+    writeString(view, 8, 'WAVE');
+    writeString(view, 12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, byteRate, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, bitsPerSample, true);
+    writeString(view, 36, 'data');
+    view.setUint32(40, pcmData.length, true);
+
+    const wavBody = new Uint8Array(wavHeader.byteLength + pcmData.length);
+    wavBody.set(new Uint8Array(wavHeader), 0);
+    wavBody.set(pcmData, wavHeader.byteLength);
+
+    return wavBody.buffer;
+  }
+
+  function writeString(view, offset, string) {
+    for (let i = 0; i < string.length; i++) {
+      view.setUint8(offset + i, string.charCodeAt(i));
+    }
+  }
+</script>
+
+</body>
+</html>
